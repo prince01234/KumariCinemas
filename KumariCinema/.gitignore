@@ -1,0 +1,72 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+obj/
+
+# also ignore nested build folders anywhere in the tree
+**/[Bb]in/
+**/[Oo]bj/
+
+# NuGet
+packages/
+*.nupkg
+*.nuspec
+project.lock.json
+project.fragment.lock.json
+
+# Publish and deployment
+/publish/
+/*.Publish.xml
+*.PublishProfiles/
+*.azurePubxml
+
+# IIS Express
+/.vs/
+IISExpress/
+
+# Database files (local dev)
+App_Data/*.mdf
+App_Data/*.ldf
+
+# Logs, temp
+*.log
+*.tmp
+~$*
+*.cache
+*.bak
+*.backup
+
+# Debug symbols
+*.pdb
+
+# Rider / JetBrains / Resharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.DotSettings.user
+
+# VS Solution Explorer state and Copilot snapshots
+*.slnx
+.vs/CopilotSnapshots/
+
+# VS Code workspace
+.vscode/
+
+# Node and front-end
+node_modules/
+dist/
+bower_components/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Other
+*.userprefs
