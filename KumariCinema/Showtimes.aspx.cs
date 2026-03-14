@@ -49,6 +49,53 @@ namespace KumariCinema
             FormHelper.Clear(lblMessage);
         }
 
+        protected void btnRuleInsert_Click(object sender, EventArgs e)
+        {
+            string ruleId;
+            string ruleName;
+            string ruleAmount;
+            string errorMessage;
+
+            if (!FormHelper.TryGetRequiredNumber(txtPricingRuleId.Text, "Rule ID", out ruleId, out errorMessage))
+            {
+                FormHelper.ShowError(lblRuleMessage, errorMessage);
+                return;
+            }
+
+            if (!FormHelper.TryGetRequiredText(txtPricingRuleName.Text, "Rule name", out ruleName, out errorMessage))
+            {
+                FormHelper.ShowError(lblRuleMessage, errorMessage);
+                return;
+            }
+
+            if (!FormHelper.TryGetRequiredNumber(txtPricingRuleAmount.Text, "Rule amount", out ruleAmount, out errorMessage))
+            {
+                FormHelper.ShowError(lblRuleMessage, errorMessage);
+                return;
+            }
+
+            try
+            {
+                SqlDataSourceRule.InsertParameters["RULE_ID"].DefaultValue = ruleId;
+                SqlDataSourceRule.InsertParameters["RULE_NAME"].DefaultValue = ruleName;
+                SqlDataSourceRule.InsertParameters["RULE_AMOUNT"].DefaultValue = ruleAmount;
+                SqlDataSourceRule.Insert();
+
+                ClearRuleFields();
+                FormHelper.ShowSuccess(lblRuleMessage, "Pricing rule inserted successfully.");
+            }
+            catch (Exception)
+            {
+                FormHelper.ShowError(lblRuleMessage, "Could not save the pricing rule. Check values and try again.");
+            }
+        }
+
+        protected void btnRuleCancel_Click(object sender, EventArgs e)
+        {
+            ClearRuleFields();
+            FormHelper.Clear(lblRuleMessage);
+        }
+
         private bool TryGetFormValues(out string showId, out string movieId, out string hallId, out string ruleId, out string startTime, out string basePrice)
         {
             string errorMessage;
@@ -142,6 +189,13 @@ namespace KumariCinema
             txtBasePrice.Text = string.Empty;
         }
 
+        private void ClearRuleFields()
+        {
+            txtPricingRuleId.Text = string.Empty;
+            txtPricingRuleName.Text = string.Empty;
+            txtPricingRuleAmount.Text = string.Empty;
+        }
+
         protected void SqlDataSource1_Deleted(object sender, SqlDataSourceStatusEventArgs e)
         {
             if (e.Exception != null)
@@ -150,6 +204,18 @@ namespace KumariCinema
                     ? "Cannot delete this showtime: it has related tickets. Remove the tickets first."
                     : "Delete failed. Please try again.";
                 FormHelper.ShowError(lblMessage, msg);
+                e.ExceptionHandled = true;
+            }
+        }
+
+        protected void SqlDataSourceRule_Deleted(object sender, SqlDataSourceStatusEventArgs e)
+        {
+            if (e.Exception != null)
+            {
+                string msg = e.Exception.Message.Contains("ORA-02292")
+                    ? "Cannot delete this pricing rule: it is used by showtimes."
+                    : "Delete failed. Please try again.";
+                FormHelper.ShowError(lblRuleMessage, msg);
                 e.ExceptionHandled = true;
             }
         }

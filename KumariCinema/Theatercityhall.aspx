@@ -47,9 +47,8 @@
                     <section class="intro-banner">
                         <div>
                             <h2 class="section-title">Basic Webform</h2>
-                            
                         </div>
-                        <div class="intro-badge">Theater & Hall</div>
+                        <div class="intro-badge">Theater + Hall + Seat</div>
                     </section>
 
                     <section class="input-form">
@@ -209,6 +208,94 @@
                         </UpdateParameters>
                         <DeleteParameters>
                             <asp:Parameter Name="HALL_ID" Type="Decimal" />
+                        </DeleteParameters>
+                    </asp:SqlDataSource>
+
+                    <hr class="section-divider" />
+
+                    <section class="input-form">
+                        <h2 class="section-title">Add New Seat</h2>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <span class="field-label">Seat ID</span>
+                                <asp:TextBox ID="txtSeatId" runat="server" CssClass="form-input" TextMode="Number" placeholder="Enter Seat ID" />
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Hall ID</span>
+                                <asp:TextBox ID="txtSeatHallId" runat="server" CssClass="form-input" TextMode="Number" placeholder="Select hall" />
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Seat Row</span>
+                                <asp:TextBox ID="txtSeatRow" runat="server" CssClass="form-input" placeholder="A / B / VIP" />
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Seat Number</span>
+                                <asp:TextBox ID="txtSeatNumber" runat="server" CssClass="form-input" TextMode="Number" placeholder="Enter seat number" />
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Seat Type</span>
+                                <asp:TextBox ID="txtSeatType" runat="server" CssClass="form-input" placeholder="Standard / Premium / Luxury" />
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <asp:LinkButton ID="btnSeatInsert" runat="server" CssClass="btn-insert" OnClick="btnSeatInsert_Click">Insert Seat</asp:LinkButton>
+                            <asp:LinkButton ID="btnSeatCancel" runat="server" CssClass="btn-cancel" OnClick="btnSeatCancel_Click" CausesValidation="false">Cancel</asp:LinkButton>
+                        </div>
+
+                        <asp:Label ID="lblSeatMessage" runat="server" />
+                    </section>
+
+                    <section class="table-card">
+                        <div class="table-head">
+                            <div>
+                                <h2 class="table-title">Seat Directory</h2>
+                            </div>
+                            <div class="intro-badge">Update and Delete</div>
+                        </div>
+
+                        <div class="table-shell">
+                            <asp:GridView ID="GridViewSeat" runat="server" AutoGenerateColumns="False"
+                                DataKeyNames="SEAT_ID" DataSourceID="SqlDataSourceSeat" CssClass="grid-view"
+                                AllowPaging="True" PageSize="8" PagerStyle-CssClass="grid-pager"
+                                EmptyDataText="No seat records are available yet.">
+                                <Columns>
+                                    <asp:CommandField ShowEditButton="True" ShowDeleteButton="True" />
+                                    <asp:BoundField DataField="SEAT_ID" HeaderText="Seat ID" ReadOnly="True" SortExpression="SEAT_ID" />
+                                    <asp:BoundField DataField="HALL_ID" HeaderText="Hall ID" SortExpression="HALL_ID" />
+                                    <asp:BoundField DataField="SEAT_ROW" HeaderText="Seat Row" SortExpression="SEAT_ROW" />
+                                    <asp:BoundField DataField="SEAT_NUMBER" HeaderText="Seat Number" SortExpression="SEAT_NUMBER" />
+                                    <asp:BoundField DataField="SEAT_TYPE" HeaderText="Seat Type" SortExpression="SEAT_TYPE" />
+                                </Columns>
+                            </asp:GridView>
+                        </div>
+                    </section>
+
+                    <asp:SqlDataSource ID="SqlDataSourceSeat" runat="server"
+                        ConnectionString="<%$ ConnectionStrings:ConnectionString %>"
+                        ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>"
+                        SelectCommand='SELECT * FROM "SEAT" ORDER BY "SEAT_ID"'
+                        InsertCommand='INSERT INTO "SEAT" ("SEAT_ID", "HALL_ID", "SEAT_ROW", "SEAT_NUMBER", "SEAT_TYPE") VALUES (:SEAT_ID, :HALL_ID, :SEAT_ROW, :SEAT_NUMBER, :SEAT_TYPE)'
+                        UpdateCommand='UPDATE "SEAT" SET "HALL_ID" = :HALL_ID, "SEAT_ROW" = :SEAT_ROW, "SEAT_NUMBER" = :SEAT_NUMBER, "SEAT_TYPE" = :SEAT_TYPE WHERE "SEAT_ID" = :SEAT_ID'
+                        DeleteCommand='DELETE FROM "SEAT" WHERE "SEAT_ID" = :SEAT_ID'
+                        OnDeleted="SqlDataSourceSeat_Deleted">
+                        <InsertParameters>
+                            <asp:Parameter Name="SEAT_ID" Type="Decimal" />
+                            <asp:Parameter Name="HALL_ID" Type="Decimal" />
+                            <asp:Parameter Name="SEAT_ROW" Type="String" />
+                            <asp:Parameter Name="SEAT_NUMBER" Type="Decimal" />
+                            <asp:Parameter Name="SEAT_TYPE" Type="String" />
+                        </InsertParameters>
+                        <UpdateParameters>
+                            <asp:Parameter Name="HALL_ID" Type="Decimal" />
+                            <asp:Parameter Name="SEAT_ROW" Type="String" />
+                            <asp:Parameter Name="SEAT_NUMBER" Type="Decimal" />
+                            <asp:Parameter Name="SEAT_TYPE" Type="String" />
+                            <asp:Parameter Name="SEAT_ID" Type="Decimal" />
+                        </UpdateParameters>
+                        <DeleteParameters>
+                            <asp:Parameter Name="SEAT_ID" Type="Decimal" />
                         </DeleteParameters>
                     </asp:SqlDataSource>
                 </div>

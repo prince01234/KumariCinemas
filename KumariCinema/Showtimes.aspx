@@ -47,9 +47,8 @@
                     <section class="intro-banner">
                         <div>
                             <h2 class="section-title">Basic Webform</h2>
-                            
                         </div>
-                        <div class="intro-badge">Showtime Details</div>
+                        <div class="intro-badge">Showtime + Pricing Rule</div>
                     </section>
 
                     <section class="input-form">
@@ -142,6 +141,80 @@
                         </UpdateParameters>
                         <DeleteParameters>
                             <asp:Parameter Name="SHOW_ID" Type="Decimal" />
+                        </DeleteParameters>
+                    </asp:SqlDataSource>
+
+                    <hr class="section-divider" />
+
+                    <section class="input-form">
+                        <h2 class="section-title">Add New Pricing Rule</h2>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <span class="field-label">Rule ID</span>
+                                <asp:TextBox ID="txtPricingRuleId" runat="server" CssClass="form-input" TextMode="Number" placeholder="Enter Rule ID" />
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Rule Name</span>
+                                <asp:TextBox ID="txtPricingRuleName" runat="server" CssClass="form-input" placeholder="Enter rule name" />
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Rule Amount</span>
+                                <asp:TextBox ID="txtPricingRuleAmount" runat="server" CssClass="form-input" TextMode="Number" step="0.01" placeholder="Enter amount (+/-)" />
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <asp:LinkButton ID="btnRuleInsert" runat="server" CssClass="btn-insert" OnClick="btnRuleInsert_Click">Insert Rule</asp:LinkButton>
+                            <asp:LinkButton ID="btnRuleCancel" runat="server" CssClass="btn-cancel" OnClick="btnRuleCancel_Click" CausesValidation="false">Cancel</asp:LinkButton>
+                        </div>
+
+                        <asp:Label ID="lblRuleMessage" runat="server" />
+                    </section>
+
+                    <section class="table-card">
+                        <div class="table-head">
+                            <div>
+                                <h2 class="table-title">Pricing Rules</h2>
+                            </div>
+                            <div class="intro-badge">Update and Delete</div>
+                        </div>
+
+                        <div class="table-shell">
+                            <asp:GridView ID="GridViewRule" runat="server" AutoGenerateColumns="False"
+                                DataKeyNames="RULE_ID" DataSourceID="SqlDataSourceRule" CssClass="grid-view"
+                                AllowPaging="True" PageSize="8" PagerStyle-CssClass="grid-pager"
+                                EmptyDataText="No pricing rules are available yet.">
+                                <Columns>
+                                    <asp:CommandField ShowEditButton="True" ShowDeleteButton="True" />
+                                    <asp:BoundField DataField="RULE_ID" HeaderText="Rule ID" ReadOnly="True" SortExpression="RULE_ID" />
+                                    <asp:BoundField DataField="RULE_NAME" HeaderText="Rule Name" SortExpression="RULE_NAME" />
+                                    <asp:BoundField DataField="RULE_AMOUNT" HeaderText="Rule Amount" SortExpression="RULE_AMOUNT" DataFormatString="{0:N2}" HtmlEncode="False" />
+                                </Columns>
+                            </asp:GridView>
+                        </div>
+                    </section>
+
+                    <asp:SqlDataSource ID="SqlDataSourceRule" runat="server"
+                        ConnectionString="<%$ ConnectionStrings:ConnectionString %>"
+                        ProviderName="<%$ ConnectionStrings:ConnectionString.ProviderName %>"
+                        SelectCommand='SELECT * FROM "PRICING_RULE" ORDER BY "RULE_ID"'
+                        InsertCommand='INSERT INTO "PRICING_RULE" ("RULE_ID", "RULE_NAME", "RULE_AMOUNT") VALUES (:RULE_ID, :RULE_NAME, :RULE_AMOUNT)'
+                        UpdateCommand='UPDATE "PRICING_RULE" SET "RULE_NAME" = :RULE_NAME, "RULE_AMOUNT" = :RULE_AMOUNT WHERE "RULE_ID" = :RULE_ID'
+                        DeleteCommand='DELETE FROM "PRICING_RULE" WHERE "RULE_ID" = :RULE_ID'
+                        OnDeleted="SqlDataSourceRule_Deleted">
+                        <InsertParameters>
+                            <asp:Parameter Name="RULE_ID" Type="Decimal" />
+                            <asp:Parameter Name="RULE_NAME" Type="String" />
+                            <asp:Parameter Name="RULE_AMOUNT" Type="Decimal" />
+                        </InsertParameters>
+                        <UpdateParameters>
+                            <asp:Parameter Name="RULE_NAME" Type="String" />
+                            <asp:Parameter Name="RULE_AMOUNT" Type="Decimal" />
+                            <asp:Parameter Name="RULE_ID" Type="Decimal" />
+                        </UpdateParameters>
+                        <DeleteParameters>
+                            <asp:Parameter Name="RULE_ID" Type="Decimal" />
                         </DeleteParameters>
                     </asp:SqlDataSource>
                 </div>

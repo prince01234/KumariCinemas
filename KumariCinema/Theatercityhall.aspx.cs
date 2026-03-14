@@ -80,6 +80,43 @@ namespace KumariCinema
             FormHelper.Clear(lblHallMessage);
         }
 
+        protected void btnSeatInsert_Click(object sender, EventArgs e)
+        {
+            string seatId;
+            string hallId;
+            string seatRow;
+            string seatNumber;
+            string seatType;
+
+            if (!TryGetSeatValues(out seatId, out hallId, out seatRow, out seatNumber, out seatType))
+            {
+                return;
+            }
+
+            try
+            {
+                SqlDataSourceSeat.InsertParameters["SEAT_ID"].DefaultValue = seatId;
+                SqlDataSourceSeat.InsertParameters["HALL_ID"].DefaultValue = hallId;
+                SqlDataSourceSeat.InsertParameters["SEAT_ROW"].DefaultValue = seatRow;
+                SqlDataSourceSeat.InsertParameters["SEAT_NUMBER"].DefaultValue = seatNumber;
+                SqlDataSourceSeat.InsertParameters["SEAT_TYPE"].DefaultValue = seatType;
+                SqlDataSourceSeat.Insert();
+
+                ClearSeatFields();
+                FormHelper.ShowSuccess(lblSeatMessage, "Seat record inserted successfully.");
+            }
+            catch (Exception)
+            {
+                FormHelper.ShowError(lblSeatMessage, "Could not save the seat record. Check hall and seat values, then try again.");
+            }
+        }
+
+        protected void btnSeatCancel_Click(object sender, EventArgs e)
+        {
+            ClearSeatFields();
+            FormHelper.Clear(lblSeatMessage);
+        }
+
         protected void SqlDataSourceTheater_Deleted(object sender, SqlDataSourceStatusEventArgs e)
         {
             if (e.Exception != null)
@@ -97,9 +134,21 @@ namespace KumariCinema
             if (e.Exception != null)
             {
                 string msg = e.Exception.Message.Contains("ORA-02292")
-                    ? "Cannot delete this hall: it has scheduled showtimes. Remove the showtimes first."
+                    ? "Cannot delete this hall: it has related records (showtimes or seats). Remove them first."
                     : "Delete failed. Please try again.";
                 FormHelper.ShowError(lblHallMessage, msg);
+                e.ExceptionHandled = true;
+            }
+        }
+
+        protected void SqlDataSourceSeat_Deleted(object sender, SqlDataSourceStatusEventArgs e)
+        {
+            if (e.Exception != null)
+            {
+                string msg = e.Exception.Message.Contains("ORA-02292")
+                    ? "Cannot delete this seat: it is used by tickets."
+                    : "Delete failed. Please try again.";
+                FormHelper.ShowError(lblSeatMessage, msg);
                 e.ExceptionHandled = true;
             }
         }
@@ -160,6 +209,49 @@ namespace KumariCinema
             return true;
         }
 
+        private bool TryGetSeatValues(out string seatId, out string hallId, out string seatRow, out string seatNumber, out string seatType)
+        {
+            string errorMessage;
+
+            if (!FormHelper.TryGetRequiredNumber(txtSeatId.Text, "Seat ID", out seatId, out errorMessage))
+            {
+                return ShowValidationError(lblSeatMessage, errorMessage, out hallId, out seatRow, out seatNumber, out seatType);
+            }
+
+            if (!FormHelper.TryGetRequiredNumber(txtSeatHallId.Text, "Hall ID", out hallId, out errorMessage))
+            {
+                return ShowValidationError(lblSeatMessage, errorMessage, out seatRow, out seatNumber, out seatType);
+            }
+
+            if (!FormHelper.TryGetRequiredText(txtSeatRow.Text, "Seat row", out seatRow, out errorMessage))
+            {
+                return ShowValidationError(lblSeatMessage, errorMessage, out seatNumber, out seatType);
+            }
+
+            if (!FormHelper.TryGetRequiredNumber(txtSeatNumber.Text, "Seat number", out seatNumber, out errorMessage))
+            {
+                return ShowValidationError(lblSeatMessage, errorMessage, out seatType);
+            }
+
+            if (!FormHelper.TryGetRequiredText(txtSeatType.Text, "Seat type", out seatType, out errorMessage))
+            {
+                FormHelper.ShowError(lblSeatMessage, errorMessage);
+                return false;
+            }
+
+            return true;
+        }
+
+        private bool ShowValidationError(System.Web.UI.WebControls.Label label, string message, out string firstValue, out string secondValue, out string thirdValue, out string fourthValue)
+        {
+            firstValue = string.Empty;
+            secondValue = string.Empty;
+            thirdValue = string.Empty;
+            fourthValue = string.Empty;
+            FormHelper.ShowError(label, message);
+            return false;
+        }
+
         private bool ShowValidationError(System.Web.UI.WebControls.Label label, string message, out string firstValue, out string secondValue, out string thirdValue)
         {
             firstValue = string.Empty;
@@ -198,6 +290,15 @@ namespace KumariCinema
             txtHallTheaterId.Text = string.Empty;
             txtHallNumber.Text = string.Empty;
             txtCapacity.Text = string.Empty;
+        }
+
+        private void ClearSeatFields()
+        {
+            txtSeatId.Text = string.Empty;
+            txtSeatHallId.Text = string.Empty;
+            txtSeatRow.Text = string.Empty;
+            txtSeatNumber.Text = string.Empty;
+            txtSeatType.Text = string.Empty;
         }
     }
 }

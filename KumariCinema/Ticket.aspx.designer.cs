@@ -24,84 +24,133 @@ namespace KumariCinema
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
-        /// txtTicketId control.
+        /// txtBookingDate control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTicketId;
+        protected global::System.Web.UI.WebControls.TextBox txtBookingDate;
 
         /// <summary>
-        /// txtBookingId control.
+        /// ddlUserId control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtBookingId;
+        protected global::System.Web.UI.WebControls.DropDownList ddlUserId;
 
         /// <summary>
-        /// txtSeatId control.
+        /// ddlShowId control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtSeatId;
+        protected global::System.Web.UI.WebControls.DropDownList ddlShowId;
+
+        /// <summary>
+        /// ddlSeatId control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList ddlSeatId;
 
         /// <summary>
         /// txtCalculatedPrice control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtCalculatedPrice;
+
+        /// <summary>
+        /// ddlPaymentMethod control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList ddlPaymentMethod;
+
+        /// <summary>
+        /// ddlBookingStatus control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.DropDownList ddlBookingStatus;
 
         /// <summary>
         /// btnInsert control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnInsert;
 
         /// <summary>
         /// btnCancel control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.LinkButton btnCancel;
 
         /// <summary>
         /// lblMessage control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
         /// GridView1 control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.GridView GridView1;
+
+        /// <summary>
+        /// GridViewPayment control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.GridView GridViewPayment;
+
+        /// <summary>
+        /// txtCancelTicketId control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.TextBox txtCancelTicketId;
+
+        /// <summary>
+        /// txtCancellationTime control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.TextBox txtCancellationTime;
+
+        /// <summary>
+        /// txtCancellationReason control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.TextBox txtCancellationReason;
+
+        /// <summary>
+        /// txtRefundAmount control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.TextBox txtRefundAmount;
+
+        /// <summary>
+        /// btnCancellationInsert control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.LinkButton btnCancellationInsert;
+
+        /// <summary>
+        /// btnCancellationCancel control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.LinkButton btnCancellationCancel;
+
+        /// <summary>
+        /// lblCancellationMessage control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Label lblCancellationMessage;
+
+        /// <summary>
+        /// GridViewCancellation control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.GridView GridViewCancellation;
 
         /// <summary>
         /// SqlDataSource1 control.
         /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSource1;
+
+        /// <summary>
+        /// SqlDataSourcePayment control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSourcePayment;
+
+        /// <summary>
+        /// SqlDataSourceCancellation control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.SqlDataSource SqlDataSourceCancellation;
+
+        /// <summary>
+        /// dsUsers control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.SqlDataSource dsUsers;
+
+        /// <summary>
+        /// dsShowtimes control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.SqlDataSource dsShowtimes;
+
+        /// <summary>
+        /// dsSeats control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.SqlDataSource dsSeats;
     }
 }
