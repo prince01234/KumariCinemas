@@ -67,7 +67,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include=".gitignore" />
     <Content Include="Dashboard.aspx" />
     <Content Include="Movie.aspx" />
     <Content Include="MovieTheatherCityHallOccupancyPerformer.aspx" />
